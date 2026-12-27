@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import FormattedDate from '../../components/FormattedDate.astro';
+import ListPage from '../../layouts/ListPage.astro';
+
+const date = (t: { data: { trainingDate?: Date; pubDate: Date } }) => t.data.trainingDate ?? t.data.pubDate;
+const logs = (await getCollection('training')).sort((a, b) => date(b).valueOf() - date(a).valueOf());
+const years = Map.groupBy(logs, (t) => date(t).getFullYear());
+---
+
+<ListPage title="Training log">
+	{[...years].map(([year, items]) => (
+		<>
+			<h2>{year} <span class="muted">({items.length} sessions, {Math.round(items.reduce((s, t) => s + (t.data.distanceKm ?? 0), 0))} km)</span></h2>
+			<table>
+				<thead><tr><th>Date</th><th>Session</th><th>Type</th><th>km</th><th>Duration</th><th>Pace</th></tr></thead>
+				<tbody>
+					{items.map((t) => (
+						<tr>
+							<td><FormattedDate date={date(t)} /></td>
+							<td><a href={`/training/${t.id}/`}>{t.data.title}</a></td>
+							<td>{t.data.discipline}</td>
+							<td>{t.data.distanceKm}</td>
+							<td>{t.data.duration}</td>
+							<td>{t.data.pace}</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</>
+	))}
+</ListPage>

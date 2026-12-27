@@ -1,0 +1,25 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import BlogPost from '../../layouts/BlogPost.astro';
+
+export async function getStaticPaths() {
+	const logs = await getCollection('training');
+	return logs.map((t) => ({ params: { slug: t.id }, props: t }));
+}
+type Props = CollectionEntry<'training'>;
+const t = Astro.props;
+const { Content } = await render(t);
+const { discipline, distanceKm, duration, pace, purpose } = t.data;
+const facts = [
+	discipline,
+	distanceKm && `${distanceKm} km`,
+	duration && `${duration}`,
+	pace && `${pace} /km`,
+	purpose && `purpose: ${purpose}`,
+].filter(Boolean);
+---
+
+<BlogPost {...t.data} pubDate={t.data.trainingDate ?? t.data.pubDate} updatedDate={undefined}>
+	<p slot="meta">{facts.join(' · ')}</p>
+	<Content />
+</BlogPost>

@@ -1,0 +1,40 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import FormattedDate from '../../components/FormattedDate.astro';
+import BlogPost from '../../layouts/BlogPost.astro';
+
+export async function getStaticPaths() {
+	const races = await getCollection('races');
+	return races.map((race) => ({ params: { slug: race.id }, props: race }));
+}
+type Props = CollectionEntry<'races'>;
+const race = Astro.props;
+const { Content } = await render(race);
+const { raceDate, status, finishTime, parts } = race.data;
+const completed = status === 'Completed';
+---
+
+<BlogPost {...race.data} pubDate={raceDate ?? race.data.pubDate} updatedDate={undefined}>
+	<div slot="meta">
+		<p>
+			{status && <strong>{status}</strong>}
+			{completed && finishTime && <> in {finishTime}</>}
+			{race.data.pb && <strong> (PB)</strong>}
+		</p>
+		{parts.length > 0 && (
+			<table>
+				<thead><tr><th>Leg</th><th>Distance</th>{completed && <th>Time</th>}</tr></thead>
+				<tbody>
+					{parts.map((p) => (
+						<tr>
+							<td>{p.name}</td>
+							<td>{p.distanceKm ? `${p.distanceKm} km` : ''}</td>
+							{completed && <td>{p.time}</td>}
+						</tr>
+					))}
+				</tbody>
+			</table>
+		)}
+	</div>
+	<Content />
+</BlogPost>

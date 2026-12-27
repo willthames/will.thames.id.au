@@ -1,0 +1,41 @@
+---
+import sidebar from '../data/sidebar.json';
+---
+
+<aside class="sidebar right">
+	{sidebar.boxes.map((box) => (
+		<section>
+			<h3>{box.title}</h3>
+			<Fragment set:html={box.html} />
+		</section>
+	))}
+	{Object.entries(sidebar.menus).map(([title, links]) => (
+		<section>
+			<h3>{title}</h3>
+			<ul>
+				{links.map((l) => (
+					<li><a href={l.url}>{l.title}</a></li>
+				))}
+			</ul>
+		</section>
+	))}
+</aside>
+
+<style>
+	.sidebar {
+		font-size: 0.85em;
+	}
+	.sidebar h3 {
+		font-size: 1.1em;
+		margin: 1em 0 0.3em;
+	}
+	.sidebar ul {
+		padding-left: 1.2em;
+		margin: 0;
+	}
+	.sidebar :global(img) {
+		max-width: 100%;
+		height: auto;
+		border-radius: 8px;
+	}
+</style>

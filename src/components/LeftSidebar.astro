@@ -1,0 +1,118 @@
+---
+// Left sidebar as on the last (Octopress) version of the site: picture, PBs, race results.
+// PBs and results are computed from the races collection (see src/lib/pbs.ts).
+import { getCollection } from 'astro:content';
+import { personalBests, raceDate } from '../lib/pbs';
+
+const picture = {
+	src: '/images/tnf_profile_pic.jpg',
+	alt: 'During The North Face 100. By Aurora Images.',
+};
+
+const allRaces = await getCollection('races');
+const races = [...allRaces].sort((a, b) => raceDate(b).valueOf() - raceDate(a).valueOf()).slice(0, 10);
+const time = (t?: string) => t?.replace(/^00:/, '');
+const pbSections = [
+	{ title: '2020s PBs', pbs: personalBests(allRaces, new Date('2020-01-01')) },
+	{ title: 'All time PBs', pbs: personalBests(allRaces) },
+];
+
+const fmt = (d: string | Date) =>
+	new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+
+<aside class="sidebar left">
+	<section>
+		<img src={picture.src} alt={picture.alt} title={picture.alt} />
+	</section>
+	{pbSections.map(({ title, pbs }) => (
+		<section>
+			<h3>{title}</h3>
+			{pbs.length > 0 ? (
+				<table>
+					<tbody>
+						{pbs.map(({ label, race }) => (
+							<tr title={`${race.data.title}, ${fmt(raceDate(race))}`}>
+								<th>{label}</th>
+								<td>{time(race.data.finishTime)}</td>
+								<td class="muted"><a href={`/races/${race.id}/`}>{race.data.title}</a></td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			) : (
+				<p class="muted">No races yet.</p>
+			)}
+		</section>
+	))}
+	<section>
+		<h3>Race results</h3>
+		<ul>
+			{races.map((r) => (
+				<li>
+					<span class="muted">{fmt(raceDate(r))}</span>
+					<a href={r.data.report ?? `/races/${r.id}/`}>{r.data.title}</a>{' '}
+					{r.data.status === 'Completed' && r.data.finishTime ? (
+						<span class:list={{ pb: r.data.pb }}>{time(r.data.finishTime)}</span>
+					) : (
+						r.data.status
+					)}
+				</li>
+			))}
+		</ul>
+		<p><a href="/races/">All races →</a></p>
+	</section>
+</aside>
+
+<style>
+	.sidebar {
+		font-size: 0.85em;
+	}
+	.sidebar h3 {
+		font-size: 1.1em;
+		margin: 1em 0 0.3em;
+	}
+	ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+	li {
+		margin-bottom: 0.5em;
+	}
+	.muted {
+		display: block;
+		color: rgb(var(--gray));
+		font-size: 0.9em;
+	}
+	td.muted {
+		display: table-cell;
+	}
+	table {
+		border-collapse: collapse;
+		width: 100%;
+	}
+	th,
+	td {
+		text-align: left;
+		padding: 0.1em 0.4em 0.1em 0;
+		vertical-align: top;
+		font-weight: normal;
+	}
+	th {
+		font-weight: bold;
+	}
+	li :global(.pb) {
+		font-weight: bold;
+	}
+	li :global(.pb)::after {
+		content: ' PB';
+		font-size: 0.75em;
+		color: rgb(var(--accent));
+	}
+	.sidebar img {
+		max-width: 100%;
+		height: auto;
+		border-radius: 8px;
+	}
+</style>

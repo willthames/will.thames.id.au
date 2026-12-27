@@ -1,0 +1,86 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import LeftSidebar from '../components/LeftSidebar.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+interface Props {
+	title: string;
+}
+const { title } = Astro.props;
+---
+
+<html lang="en">
+	<head>
+		<BaseHead title={`${title} | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+		<style>
+			main {
+				width: 1320px;
+				max-width: calc(100% - 2em);
+				display: grid;
+				grid-template-columns: 220px minmax(0, 1fr) 240px;
+				grid-template-areas: 'left content right';
+				gap: 2em;
+			}
+			main > :global(.left) {
+				grid-area: left;
+			}
+			main > :global(.right) {
+				grid-area: right;
+			}
+			main > :global(.content) {
+				grid-area: content;
+			}
+			@media (max-width: 1100px) {
+				main {
+					grid-template-columns: 200px minmax(0, 1fr);
+					grid-template-areas: 'left content' 'left right';
+				}
+			}
+			@media (max-width: 760px) {
+				main {
+					grid-template-columns: 1fr;
+					grid-template-areas: 'content' 'left' 'right';
+				}
+			}
+			.content :global(ul) {
+				list-style: none;
+				padding: 0;
+			}
+			.content :global(li) {
+				margin: 0.2em 0;
+			}
+			.content :global(time),
+			.content :global(.muted) {
+				color: rgb(var(--gray));
+				font-size: 0.9em;
+				margin-right: 0.6em;
+			}
+			.content :global(table) {
+				border-collapse: collapse;
+				width: 100%;
+				font-size: 0.9em;
+			}
+			.content :global(td),
+			.content :global(th) {
+				text-align: left;
+				border-bottom: 1px solid rgb(var(--gray-light));
+				padding: 0.2em 0.4em;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<LeftSidebar />
+			<section class="content">
+				<h1>{title}</h1>
+				<slot />
+			</section>
+			<Sidebar />
+		</main>
+		<Footer />
+	</body>
+</html>

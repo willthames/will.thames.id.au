@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import FormattedDate from '../../components/FormattedDate.astro';
+import ListPage from '../../layouts/ListPage.astro';
+
+const date = (r: { data: { raceDate?: Date; pubDate: Date } }) => r.data.raceDate ?? r.data.pubDate;
+const races = (await getCollection('races')).sort((a, b) => date(b).valueOf() - date(a).valueOf());
+---
+
+<ListPage title="Races">
+	<p class="muted">{races.length} races, {races.filter((r) => r.data.status === 'Completed').length} completed.</p>
+	<table>
+		<thead><tr><th>Date</th><th>Race</th><th>Status</th><th>Time</th></tr></thead>
+		<tbody>
+			{races.map((r) => (
+				<tr>
+					<td><FormattedDate date={date(r)} /></td>
+					<td>
+						<a href={`/races/${r.id}/`}>{r.data.title}</a>
+						{r.data.report && <> · <a href={r.data.report}>report</a></>}
+					</td>
+					<td>{r.data.status}</td>
+					<td>
+						{r.data.status === 'Completed' && r.data.finishTime}
+						{r.data.pb && <strong title="Personal best at the time"> PB</strong>}
+					</td>
+				</tr>
+			))}
+		</tbody>
+	</table>
+</ListPage>

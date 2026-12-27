@@ -1,63 +1,125 @@
-# Astro Starter Kit: Blog
+# will.thames.id.au
+
+Running, triathlon and trail racing blog, built with [Astro](https://docs.astro.build).
+
+Content was restored from the old Drupal site (2008–2012) and the later Octopress blog (2012–2018).
+New content is written by hand as Markdown.
+
+## Commands
+
+| Command                   | Action                                              |
+| :------------------------ | :-------------------------------------------------- |
+| `pnpm install`            | Install dependencies                                |
+| `astro dev --background`  | Start the dev server at `localhost:4321` (`astro dev stop` to stop) |
+| `pnpm build`              | Build the site to `./dist/`                         |
+| `pnpm preview`            | Preview the build locally                           |
+| `pnpm new post "Title"`   | Create a skeleton blog post                         |
+| `pnpm new race "Title" …` | Create a skeleton race result                       |
+| `pnpm import`             | Re-run the Drupal/Octopress import (see below)      |
+
+## Adding a blog post
 
 ```sh
-pnpm create astro@latest -- --template blog
+pnpm new post "Race report: Brisbane Marathon" --tags running,marathon
+# Created src/content/blog/2026/race-report-brisbane-marathon.md
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Options: `--tags a,b` and `--date YYYY-MM-DD` (defaults to today).
 
-Features:
+This creates `src/content/blog/<year>/<slug>.md`, published at `/blog/<year>/<slug>/`:
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+```markdown
+---
+title: "Race report: Brisbane Marathon"
+description: ""  # one-line summary for listings and social cards
+pubDate: 2026-08-02
+tags: ["running", "marathon"]
+---
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+Post body in Markdown.
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+- Put images in `public/images/` and reference them as `![caption](/images/name.jpg)`.
+- Optional frontmatter: `updatedDate`.
+- Posts with `dataUrl` or `usesD3` load the old Octopress d3 activity charts (`public/assets/activity/`).
+  New posts shouldn't need these.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Adding a race
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+```sh
+pnpm new race "Brisbane Marathon" --date 2026-08-02 --distance 42.2 --time 3:45:00 \
+  --report /blog/2026/race-report-brisbane-marathon
+# Created src/content/races/2020s/brisbane-marathon-2026.md
+```
 
-Any static assets, like images, can be placed in the `public/` directory.
+| Option       | Meaning                                                                 |
+| :----------- | :---------------------------------------------------------------------- |
+| `--date`     | Race date, `YYYY-MM-DD` (defaults to today)                             |
+| `--distance` | Distance in km. Needed for PBs unless the title contains it (e.g. "Pinnacles 18km") |
+| `--time`     | Finish time, `H:MM:SS` or `MM:SS`                                       |
+| `--status`   | `Completed` (default), `DNF`, `DNS` or `Entered`                        |
+| `--report`   | Link to the race report post                                            |
+| `--pb`       | Bold the time in race results, e.g. a course PB                         |
 
-## 🧞 Commands
+This creates `src/content/races/<decade>s/<slug>-<year>.md`, published at `/races/<decade>s/<slug>-<year>/`:
 
-All commands are run from the root of the project, from a terminal:
+```markdown
+---
+title: "Brisbane Marathon"
+pubDate: 2026-08-02
+raceDate: 2026-08-02
+status: "Completed"
+finishTime: "03:45:00"
+distanceKm: 42.2
+report: "/blog/2026/race-report-brisbane-marathon"
+---
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+Optional notes about the race.
+```
 
-## 👀 Want to learn more?
+Quote `finishTime`. Unquoted, YAML reads `03:45:00` as a number of seconds.
 
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Races appear in:
 
-## Credit
+- **`/races`**: every race, newest first.
+- **Race results** (left sidebar): the 10 most recent races.
+- **2020s PBs** and **All time PBs** (left sidebar). These are computed in `src/lib/pbs.ts`: the fastest
+  completed race within 2% of 5km, 10km, 21.1km, 42.2km, 50km and 100km. Races with non-running legs
+  (triathlons, duathlons) are ignored. Distance comes from `distanceKm`, then the title, then the sum of `parts`.
 
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+Multisport races can list their legs instead of `distanceKm`:
+
+```yaml
+parts:
+  - { name: Swim 1.5km, discipline: swim, distanceKm: 1.5, time: "00:30:00" }
+  - { name: Bike 40km, discipline: bike, distanceKm: 40, time: "01:15:00" }
+  - { name: Run 10km, discipline: run, distanceKm: 10, time: "00:48:00" }
+```
+
+## Other content
+
+| Collection | Folder                  | URL                | Notes                                            |
+| :--------- | :---------------------- | :----------------- | :----------------------------------------------- |
+| Pages      | `src/content/pages/`    | `/<slug>/`         | `kind: checklist` lists the page under `/checklists/` |
+| Training   | `src/content/training/` | `/training/<slug>/` | Old training log entries (date, distance, duration, pace) |
+
+The schemas for all collections are in `src/content.config.ts`.
+
+- **Sidebars:** the left sidebar (photo, PBs, race results) is `src/components/LeftSidebar.astro`. The right
+  sidebar links are `src/data/sidebar.json`, rendered by `src/components/Sidebar.astro`.
+- **Header navigation:** `src/components/Header.astro`.
+
+## Re-importing the old sites
+
+`pnpm import` (`scripts/import_all.sh [drupal-dump] [octopress-source]`) regenerates the imported content from:
+
+- `../willthames.db`: Drupal 6 MySQL dump. Blog posts, pages, checklists, races and training log to 2012.
+  It's parsed directly by `scripts/drupal_dump.py`, with no MySQL needed, and exported by
+  `scripts/export_drupal.py`.
+- `../octopress/source`: posts, training entries and sidebar race results/PBs after 2012
+  (`scripts/import_jekyll.py`), plus images, activity data and chart scripts.
+
+It needs [uv](https://docs.astral.sh/uv/) for the Python dependencies. The import **overwrites** top-level
+files in `src/content/{blog,pages,races,training}/`. Files in subfolders, such as those created by
+`pnpm new`, are left alone. To change imported content, fix the scripts and re-run. Once you stop
+re-importing, edit the files directly.
