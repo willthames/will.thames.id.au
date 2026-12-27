@@ -3,7 +3,8 @@
 Running, triathlon and trail racing blog, built with [Astro](https://docs.astro.build).
 
 Content was restored from the old Drupal site (2008–2012) and the later Octopress blog (2012–2018).
-New content is written by hand as Markdown.
+The one-off import scripts were removed after the migration; they're in the git history
+(the commit "Restore old Drupal and Octopress site content"). All content is now plain Markdown.
 
 ## Commands
 
@@ -15,7 +16,6 @@ New content is written by hand as Markdown.
 | `pnpm preview`            | Preview the build locally                           |
 | `pnpm new post "Title"`   | Create a skeleton blog post                         |
 | `pnpm new race "Title" …` | Create a skeleton race result                       |
-| `pnpm import`             | Re-run the Drupal/Octopress import (see below)      |
 
 ## Adding a blog post
 
@@ -108,18 +108,3 @@ The schemas for all collections are in `src/content.config.ts`.
 - **Sidebars:** the left sidebar (photo, PBs, race results) is `src/components/LeftSidebar.astro`. The right
   sidebar links are `src/data/sidebar.json`, rendered by `src/components/Sidebar.astro`.
 - **Header navigation:** `src/components/Header.astro`.
-
-## Re-importing the old sites
-
-`pnpm import` (`scripts/import_all.sh [drupal-dump] [octopress-source]`) regenerates the imported content from:
-
-- `../willthames.db`: Drupal 6 MySQL dump. Blog posts, pages, checklists, races and training log to 2012.
-  It's parsed directly by `scripts/drupal_dump.py`, with no MySQL needed, and exported by
-  `scripts/export_drupal.py`.
-- `../octopress/source`: posts, training entries and sidebar race results/PBs after 2012
-  (`scripts/import_jekyll.py`), plus images, activity data and chart scripts.
-
-It needs [uv](https://docs.astral.sh/uv/) for the Python dependencies. The import **overwrites** top-level
-files in `src/content/{blog,pages,races,training}/`. Files in subfolders, such as those created by
-`pnpm new`, are left alone. To change imported content, fix the scripts and re-run. Once you stop
-re-importing, edit the files directly.

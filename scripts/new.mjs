@@ -5,7 +5,7 @@
 //   pnpm new race "Brisbane Marathon" --date 2026-08-02 --distance 42.2 --time 3:45:00 \
 //       [--status Completed|DNF|DNS|Entered] [--report /blog/2026/brisbane-marathon] [--pb]
 //
-// New files go in subfolders (blog/<year>/, races/<decade>s/) so scripts/import_all.sh never deletes them.
+// New files go in subfolders: blog/<year>/ and races/<decade>s/.
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';

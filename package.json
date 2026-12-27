@@ -10,8 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "new": "node scripts/new.mjs",
-    "import": "./scripts/import_all.sh"
+    "new": "node scripts/new.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
