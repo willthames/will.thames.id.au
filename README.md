@@ -17,6 +17,23 @@ The one-off import scripts were removed after the migration; they're in the git 
 | `pnpm new post "Title"`   | Create a skeleton blog post                         |
 | `pnpm new race "Title" …` | Create a skeleton race result                       |
 
+## Deployment
+
+Pushing to `main` runs `.github/workflows/deploy.yml`, which:
+
+1. builds the site
+2. assumes an AWS role via GitHub OIDC (no stored AWS keys)
+3. syncs `dist/` to a private S3 bucket
+4. invalidates the CloudFront distribution that serves https://will.thames.id.au
+
+Hashed `_astro/` assets are cached forever. Everything else is cached at CloudFront until the
+next deploy's invalidation. You can also run the workflow by hand from the Actions tab.
+
+The infrastructure (S3, CloudFront, ACM, Route 53 zone, OIDC role) is managed in
+[willthames/terraform-will.thames.id.au](https://github.com/willthames/terraform-will.thames.id.au).
+The workflow reads these repository variables, set from that repo's `github_variables` output:
+`AWS_REGION`, `AWS_ROLE_ARN`, `S3_BUCKET` and `CLOUDFRONT_DISTRIBUTION_ID`.
+
 ## Adding a blog post
 
 ```sh
