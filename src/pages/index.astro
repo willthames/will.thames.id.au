@@ -8,9 +8,7 @@ const posts = (await getCollection('blog'))
 	.slice(0, 15);
 ---
 
-<ListPage title="Will Thames">
-	<p>Running, triathlon and trail racing, 2008–2017. See also the <a href="/races/">races</a>, <a href="/training/">training log</a> and <a href="/checklists/">race checklists</a>.</p>
-	<h2>Recent posts</h2>
+<ListPage title="Recent posts">
 	<ul>
 		{posts.map((p) => (
 			<li><FormattedDate date={p.data.pubDate} /><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>
