@@ -3,9 +3,9 @@
 //
 //   pnpm new post "My race report" [--tags running,trail] [--date 2026-01-31]
 //   pnpm new race "Brisbane Marathon" --date 2026-08-02 --distance 42.2 --time 3:45:00 \
-//       [--status Completed|DNF|DNS|Entered] [--report /blog/2026/brisbane-marathon] [--pb]
+//       [--status Completed|DNF|DNS|Entered] [--report /blog/brisbane-marathon] [--pb]
 //
-// New files go in subfolders: blog/<year>/ and races/<decade>s/.
+// New files go in subfolders: blog/<year>/ (URLs stay /blog/<slug>/) and races/<decade>s/.
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -61,7 +61,7 @@ if (kind === 'post') {
 		time ? `finishTime: ${q(time.padStart(8, '0'))}` : `# finishTime: "03:45:00"`,
 		values.distance ? `distanceKm: ${Number(values.distance)}` : `# distanceKm: 42.2  # needed for PBs unless the title contains it`,
 		values.pb ? 'pb: true' : '# pb: true  # course/at-the-time PB: bolds the time in race results',
-		values.report ? `report: ${q(values.report)}` : '# report: /blog/2026/my-race-report',
+		values.report ? `report: ${q(values.report)}` : '# report: /blog/my-race-report',
 	];
 	body = '';
 }

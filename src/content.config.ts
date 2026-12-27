@@ -16,7 +16,12 @@ const common = {
 const md = (dir: string) => glob({ base: `./src/content/${dir}`, pattern: '**/*.{md,mdx}' });
 
 const blog = defineCollection({
-	loader: md('blog'),
+	// Posts live in year folders (blog/2014/foo.md) but URLs stay flat: /blog/foo/
+	loader: glob({
+		base: './src/content/blog',
+		pattern: '**/*.{md,mdx}',
+		generateId: ({ entry }) => entry.replace(/^\d{4}\//, '').replace(/\.mdx?$/, ''),
+	}),
 	schema: z.object({
 		...common,
 		distance: z.string().optional(),

@@ -38,12 +38,13 @@ The workflow reads these repository variables, set from that repo's `github_vari
 
 ```sh
 pnpm new post "Race report: Brisbane Marathon" --tags running,marathon
-# Created src/content/blog/2026/race-report-brisbane-marathon.md
+# Created src/content/blog/race-report-brisbane-marathon.md
 ```
 
 Options: `--tags a,b` and `--date YYYY-MM-DD` (defaults to today).
 
-This creates `src/content/blog/<year>/<slug>.md`, published at `/blog/<year>/<slug>/`:
+This creates `src/content/blog/<year>/<slug>.md`, published at `/blog/<slug>/` (the year folder
+is only for tidiness and isn't part of the URL, so slugs must be unique across years):
 
 ```markdown
 ---
@@ -65,7 +66,7 @@ Post body in Markdown.
 
 ```sh
 pnpm new race "Brisbane Marathon" --date 2026-08-02 --distance 42.2 --time 3:45:00 \
-  --report /blog/2026/race-report-brisbane-marathon
+  --report /blog/race-report-brisbane-marathon
 # Created src/content/races/2020s/brisbane-marathon-2026.md
 ```
 
@@ -88,7 +89,7 @@ raceDate: 2026-08-02
 status: "Completed"
 finishTime: "03:45:00"
 distanceKm: 42.2
-report: "/blog/2026/race-report-brisbane-marathon"
+report: "/blog/race-report-brisbane-marathon"
 ---
 
 Optional notes about the race.
