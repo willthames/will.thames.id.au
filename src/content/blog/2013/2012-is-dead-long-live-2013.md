@@ -6,7 +6,7 @@ description: 2012 in retrospect 2012 was a year of change having got to Australi
 pubDate: 2013-01-06 21:58
 ---
 
-# 2012 in retrospect
+## 2012 in retrospect
 2012 was a year of change having got to Australia just before Christmas 2011.
 I've tried my hand at a number of things, including brewing, and various tech
 things that I'll discuss shortly. I've barely cycled or swum since around
@@ -56,7 +56,7 @@ of Sandgate Parkrun has found me volunteering more too. I also volunteered at
 Wild Horse Criterium, and while I fancy doing that race this year I do want to 
 ensure I contribute to the trail running community too.
 
-# 2013 Goals
+## 2013 Goals
 I have a vague goal of doing something like Ultra Trail du Mont Blanc by the 
 time I'm 40 (or given it's in September, just after my 40th). So many of my 
 goals will be not only to qualify, but also to prepare. Right now I wouldn't

@@ -11,12 +11,11 @@ interface Props {
 	description?: string;
 	pubDate?: Date;
 	updatedDate?: Date;
-	tags?: string[];
 	dataUrl?: string;
 	usesD3?: boolean;
 }
 
-const { title, description, pubDate, updatedDate, tags, dataUrl, usesD3 } = Astro.props;
+const { title, description, pubDate, updatedDate, dataUrl, usesD3 } = Astro.props;
 ---
 
 <html lang="en">
@@ -90,8 +89,7 @@ const { title, description, pubDate, updatedDate, tags, dataUrl, usesD3 } = Astr
 			.title h1 {
 				margin: 0 0 0.3em 0;
 			}
-			.date,
-			.tags {
+			.date {
 				color: rgb(var(--gray));
 				font-size: 0.9em;
 			}
@@ -118,7 +116,6 @@ const { title, description, pubDate, updatedDate, tags, dataUrl, usesD3 } = Astr
 							)}
 						</div>
 					)}
-					{tags && tags.length > 0 && <div class="tags">Tags: {tags.join(', ')}</div>}
 					<slot name="meta" />
 					<hr />
 				</div>

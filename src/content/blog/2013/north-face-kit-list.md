@@ -5,7 +5,7 @@ description: Mandatory kit 1 x waterproof and breathable jacket with fully taped
 pubDate: 2013-04-28 21:45
 ---
 
-# Mandatory kit
+## Mandatory kit
 * <span class="ok">1 x waterproof and breathable jacket with fully taped
   waterproof seams and hood (plastic rain poncho, wind jacket, water resistant
   jacket etc. not acceptable)</span> - I scored at the Columbia store with 
@@ -35,7 +35,7 @@ pubDate: 2013-04-28 21:45
 * <span class="warn">1 x waterproof map case or any other way to keep your maps
   protected such as map contact</span> - I should have one somewhere!
 
-# Other useful stuff
+## Other useful stuff
 * Freezer packs to keep water bladder cooler
 * Blister plasters
 * Spare socks
